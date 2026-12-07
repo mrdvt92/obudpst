@@ -87,6 +87,13 @@ add_definitions(-DLOCALSTATEDIR=\"${CMAKE_INSTALL_PREFIX}/var/lib\")
 add_definitions(-DLOGDIR=\"${CMAKE_INSTALL_PREFIX}/var/log\")
 add_definitions(-DRUNDIR=\"${CMAKE_INSTALL_PREFIX}/run\")
 
+FILE(STRINGS "udpst.h" SOFTWARE_VERSION REGEX "^#define[ \t]+SOFTWARE_VER[ \t]+") #@SOFTWARE_VERSION_0@ cmake >= 3.9
+FILE(TIMESTAMP "udpst.h" SOFTWARE_DATE "%B %Y")
+string(REGEX REPLACE  "^#define[ \t]+SOFTWARE_VER[ \t]+\"([^\"]+)\".*" "\\1" SOFTWARE_VER ${SOFTWARE_VERSION})
+message(STATUS "Version ${SOFTWARE_VER} (${SOFTWARE_DATE})")
+
+CONFIGURE_FILE(udpst.spec.in udpst.spec @ONLY)
+CONFIGURE_FILE(PANDOC_MAN_HEADER_README.md.in PANDOC_MAN_HEADER_README.md @ONLY)
 CONFIGURE_FILE(${CMAKE_CURRENT_SOURCE_DIR}/config.h.cmake ${CMAKE_CURRENT_BINARY_DIR}/config.h)
 
 # Define a library called udpst_core containing all core functionality

@@ -1,6 +1,6 @@
 Name:           udpst
 Version:        9.1.1
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Open Broadband-UDP Speed Test
 Group:          Development/Libraries
 License:        BSD 3-Clause
@@ -63,6 +63,9 @@ systemctl status  udpst --lines=0
 %attr(0644,root,root) %{_unitdir}/%{name}.service
 
 %changelog
+* Mon Dec 07 2026 Michael R. Davis <mrdvt92@yahoo.com> - 9.1.1-3
+- Fixed man page software version and date
+
 * Mon Dec 07 2026 Michael R. Davis <mrdvt92@yahoo.com> - 9.1.1-2
 - Fixed rpmlint warning with source0
 
