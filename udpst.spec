@@ -1,13 +1,13 @@
 Name:           udpst
-Version:        9.1.0
+Version:        9.1.1
 Release:        2%{?dist}
 Summary:        Open Broadband-UDP Speed Test
 Group:          Development/Libraries
 License:        BSD 3-Clause
 URL:            https://github.com/BroadbandForum/obudpst
 #git stash create
-#git archive --format=tar.gz -o udpst-9.1.0.tar.gz --prefix=udpst-9.1.0/ {stash_id}
-Source0:        udpst-%{version}.tar.gz
+#git archive --format=tar.gz -o udpst-9.1.1.tar.gz --prefix=udpst-9.1.1/ {stash_id}
+Source0:        https://github.com/BroadbandForum/obudpst/archive/refs/tags/v%{version}.tar.gz#/udpst-%{version}.tar.gz
 BuildRequires:  cmake3
 BuildRequires:  make
 BuildRequires:  gcc
@@ -63,6 +63,12 @@ systemctl status  udpst --lines=0
 %attr(0644,root,root) %{_unitdir}/%{name}.service
 
 %changelog
+* Mon Dec 07 2026 Michael R. Davis <mrdvt92@yahoo.com> - 9.1.1-2
+- Fixed rpmlint warning with source0
+
+* Mon Dec 07 2026 Michael R. Davis <mrdvt92@yahoo.com> - 9.1.1-1
+- Upstream update
+
 * Thu Nov 19 2026 Michael R. Davis <mrdvt92@yahoo.com> - 9.1.0-2
 - Added LICENSE file
 
